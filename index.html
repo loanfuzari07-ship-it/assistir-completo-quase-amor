@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dorama Completo - Quase Amor</title>
+  <meta property="og:title" content="Dorama Completo - Quase Amor" />
+  <meta property="og:image" content="images/capa.webp" />
+  <meta property="og:type" content="website" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+      --gold: #f5c842;
+      --gold-dark: #c89e20;
+      --gray-muted: #888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #0d0d0d;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding-top: 70px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      background: rgba(0,0,0,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .logo-img {
+      width: 38px; height: 38px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .logo-name {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+
+    .logo-name .pop { color: #ffffff; }
+    .logo-name .flix {
+      background: linear-gradient(90deg, #e8007a 0%, #ff4500 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-style: italic;
+      padding-right: 6px;
+    }
+
+    /* ── BADGE ── */
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      border-radius: 100px;
+      padding: 5px 16px;
+      margin: 22px 0 16px;
+    }
+
+    /* ── HEADLINE ── */
+    .headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 8vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: 1px;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 18px;
+      padding: 0 16px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: #1a1a1a;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 50px rgba(0,0,0,0.7);
+      margin: 0 16px 40px;
+    }
+
+    /* ── COVER AREA ── */
+    .cover-area {
+      position: relative;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .cover-area {
+      aspect-ratio: 3/2;
+    }
+
+    .cover-area img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.05) 55%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.2s;
+    }
+
+    .cover-area:hover .cover-overlay {
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.15) 55%);
+    }
+
+    .play-btn {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: rgba(245,200,66,0.93);
+      color: #000;
+      font-size: 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      padding-left: 5px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cover-area:hover .play-btn {
+      transform: scale(1.1);
+      box-shadow: 0 8px 36px rgba(245,200,66,0.5);
+    }
+
+    .play-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+    }
+
+    /* ── INFO AREA ── */
+    .info-area {
+      padding: 18px 18px 22px;
+      background: #1a1a1a;
+    }
+
+    .info-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .info-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #000;
+      background: var(--gold);
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .info-rating, .info-duration {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.6);
+      font-weight: 600;
+    }
+
+    .info-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--white);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      line-height: 1.3;
+      letter-spacing: 0.3px;
+    }
+
+    .info-sinopse {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.65;
+    }
+
+    /* ── VIDEO MODAL ── */
+    .video-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0,0,0,0.96);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-modal.active {
+      display: flex;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px; right: 18px;
+      font-size: 2rem;
+      color: rgba(255,255,255,0.7);
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+      transition: color 0.2s;
+      z-index: 1001;
+    }
+
+    .modal-close:hover { color: #fff; }
+
+    .modal-video-wrap {
+      width: 100%;
+      max-width: 400px;
+      padding: 0 16px;
+    }
+
+    .modal-video-inner {
+      position: relative;
+      padding: 177.77777777777777% 0 0 0;
+    }
+
+    .modal-video-inner iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      color: rgba(255,255,255,0.2);
+      font-size: 0.75rem;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <img class="logo-img" src="images/logo.webp" alt="PopFlix" />
+    <span class="logo-name"><span class="pop">Pop</span><span class="flix">Flix</span></span>
+  </header>
+
+  <div class="badge">DORAMA COMPLETO ↓</div>
+  <h1 class="headline">TOQUE NO PLAY PARA ASSISTIR</h1>
+
+  <!-- CARD -->
+  <div class="card">
+
+    <!-- CAPA COM PLAY -->
+    <div class="cover-area" onclick="openVideo()">
+      <img src="images/capa.webp" alt="Capa – Quase Amor" />
+      <div class="cover-overlay">
+        <div class="play-btn">▶</div>
+        <span class="play-label">Assistir Agora</span>
+      </div>
+    </div>
+
+    <!-- INFOS -->
+    <div class="info-area">
+      <div class="info-meta">
+        <span class="info-tag">Série</span>
+        <span class="info-rating">⭐ 4.9/5</span>
+        <span class="info-duration">🕐 1:05:29</span>
+      </div>
+      <h2 class="info-title">Quase Amor</h2>
+      <p class="info-sinopse">Evelyn retorna da consulta pré-natal e flagra o marido com o primeiro amor. Ao sofrer uma reação alérgica, é trancada e ignorada, perdendo o bebê. Ela vai embora e recomeça a vida. Meses depois, Eduardo a enfrenta na ponte dos cadeados do amor, ameaçando se jogar se não for perdoado. Ela irá salvá-lo ou deixá-lo cair?</p>
+    </div>
+
+  </div>
+
+  <!-- MODAL DO VÍDEO -->
+  <div class="video-modal" id="videoModal">
+    <button class="modal-close" onclick="closeVideo()">✕</button>
+    <div class="modal-video-wrap">
+      <div class="modal-video-inner">
+        <iframe id="videoIframe" frameborder="0" allowfullscreen src="about:blank" referrerpolicy="origin"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 PopFlix · Todos os direitos reservados</footer>
+
+  <script type="text/javascript">
+    var s = document.createElement("script");
+    s.src = "https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js";
+    s.async = true;
+    document.head.appendChild(s);
+
+    var videoLoaded = false;
+
+    function openVideo() {
+      var modal = document.getElementById('videoModal');
+      var iframe = document.getElementById('videoIframe');
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      if (!videoLoaded) {
+        iframe.src = 'https://scripts.converteai.net/15c55340-cc1a-4abb-9c8a-da5918cd9642/players/6a2c257257b5fea2c93780a3/v4/embed.html' + (location.search || '?') + '&vl=' + encodeURIComponent(location.href);
+        videoLoaded = true;
+      }
+    }
+
+    function closeVideo() {
+      document.getElementById('videoModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('videoModal').addEventListener('click', function(e) {
+      if (e.target === this) closeVideo();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeVideo();
+    });
+  </script>
+
+</body>
+</html>
